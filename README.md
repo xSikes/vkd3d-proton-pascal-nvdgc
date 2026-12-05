@@ -59,13 +59,18 @@ The same approach is used by
    in it. Your original GE-Proton is left unchanged.
 3. Start Steam. For the game, go to **Properties → Compatibility → Force…** and select
    **"GE-Proton11-16 + vkd3d 3.0.1 NV DGC"**.
-4. Recommended **Launch Options** for GTX 10-series laptops:
+4. Recommended Options for your first run for GTX 10-series laptops: (Steam> Right Click (Select Game) Properties> General> Launch Options)
    ```
-   MANGOHUD_CONFIG=fps_limit=40 mangohud VKD3D_CONFIG=nodxr %command%
+   VKD3D_CONFIG=nodxr MANGOHUD_CONFIG=fps_limit=40 mangohud %command%
    ```
    - `VKD3D_CONFIG=nodxr` hides ray tracing, which Pascal has no hardware for.
    - `fps_limit=40` reduces heat. These laptops throttle at around 90°C. Remove the
      `MANGOHUD_CONFIG=... mangohud` part if you don't use MangoHud.
+  
+5. Once you feel comfortable with the test, reconfigure your launch settings to your liking.
+   My clean default:
+   ```
+   VKD3D_CONFIG=nodxr %command%
 
 The first launch may sit on the game's launch screen for several minutes while shaders
 compile. That's normal. To check that it isn't stuck, look at whether `vkd3d-proton.cache.write`
